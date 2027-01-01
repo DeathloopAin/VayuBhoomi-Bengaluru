@@ -1,0 +1,33 @@
+# Render Blueprint — One-click deploy for VayuBhoomi FastAPI Backend
+# Guide: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: vayubhoomi-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: services/api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./vayubhoomi.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: http://localhost:3000,http://127.0.0.1:3000
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: ENABLE_OPEN_METEO
+        value: "true"
+      - key: LIVE_TICK_INTERVAL_SECONDS
+        value: "3.0"

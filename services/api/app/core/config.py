@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 720
 
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    CORS_ORIGIN_REGEX: str = r"https://.*\.vercel\.app"
 
     ENABLE_OPEN_METEO: bool = True
     BENGALURU_LAT: float = 12.9716

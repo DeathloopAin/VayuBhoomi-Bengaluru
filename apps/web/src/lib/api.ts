@@ -1,7 +1,12 @@
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+
+const derivedWsBase = API_BASE.startsWith("https://")
+  ? API_BASE.replace(/^https:\/\//, "wss://")
+  : API_BASE.replace(/^http:\/\//, "ws://");
+
 const WS_BASE =
-  process.env.NEXT_PUBLIC_WS_URL?.replace(/\/$/, "") || "ws://localhost:8000";
+  process.env.NEXT_PUBLIC_WS_URL?.replace(/\/$/, "") || derivedWsBase;
 
 export const LIVE_WS_URL = `${WS_BASE}/ws/live`;
 
