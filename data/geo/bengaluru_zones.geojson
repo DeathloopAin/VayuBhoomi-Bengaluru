@@ -1,0 +1,341 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "YELAHANKA",
+        "name": "Yelahanka",
+        "population": 1350000,
+        "area_sqkm": 115.0,
+        "net_zero_score": 61.5,
+        "target_net_zero_year": 2042,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.545,
+              13.035
+            ],
+            [
+              77.665,
+              13.035
+            ],
+            [
+              77.685,
+              13.128
+            ],
+            [
+              77.555,
+              13.132
+            ],
+            [
+              77.535,
+              13.075
+            ],
+            [
+              77.545,
+              13.035
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "DASARAHALLI",
+        "name": "Dasarahalli",
+        "population": 1180000,
+        "area_sqkm": 68.0,
+        "net_zero_score": 44.2,
+        "target_net_zero_year": 2051,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.455,
+              13.005
+            ],
+            [
+              77.545,
+              13.005
+            ],
+            [
+              77.545,
+              13.075
+            ],
+            [
+              77.52,
+              13.095
+            ],
+            [
+              77.455,
+              13.065
+            ],
+            [
+              77.455,
+              13.005
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "WEST",
+        "name": "West",
+        "population": 1620000,
+        "area_sqkm": 58.0,
+        "net_zero_score": 57.8,
+        "target_net_zero_year": 2044,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.5,
+              12.952
+            ],
+            [
+              77.588,
+              12.952
+            ],
+            [
+              77.588,
+              13.035
+            ],
+            [
+              77.545,
+              13.035
+            ],
+            [
+              77.545,
+              13.005
+            ],
+            [
+              77.5,
+              13.005
+            ],
+            [
+              77.5,
+              12.952
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "EAST",
+        "name": "East",
+        "population": 1540000,
+        "area_sqkm": 62.0,
+        "net_zero_score": 63.4,
+        "target_net_zero_year": 2041,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.588,
+              12.952
+            ],
+            [
+              77.668,
+              12.952
+            ],
+            [
+              77.672,
+              13.035
+            ],
+            [
+              77.588,
+              13.035
+            ],
+            [
+              77.588,
+              12.952
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "MAHADEVAPURA",
+        "name": "Mahadevapura",
+        "population": 1760000,
+        "area_sqkm": 112.0,
+        "net_zero_score": 41.9,
+        "target_net_zero_year": 2052,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.668,
+              12.898
+            ],
+            [
+              77.775,
+              12.898
+            ],
+            [
+              77.775,
+              13.015
+            ],
+            [
+              77.672,
+              13.035
+            ],
+            [
+              77.668,
+              12.952
+            ],
+            [
+              77.668,
+              12.898
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "RR_NAGAR",
+        "name": "RR Nagar",
+        "population": 1240000,
+        "area_sqkm": 106.0,
+        "net_zero_score": 66.2,
+        "target_net_zero_year": 2039,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.445,
+              12.865
+            ],
+            [
+              77.552,
+              12.865
+            ],
+            [
+              77.552,
+              12.952
+            ],
+            [
+              77.5,
+              12.952
+            ],
+            [
+              77.445,
+              12.978
+            ],
+            [
+              77.445,
+              12.865
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "SOUTH",
+        "name": "South",
+        "population": 1710000,
+        "area_sqkm": 59.0,
+        "net_zero_score": 71.8,
+        "target_net_zero_year": 2037,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.552,
+              12.898
+            ],
+            [
+              77.638,
+              12.898
+            ],
+            [
+              77.638,
+              12.952
+            ],
+            [
+              77.552,
+              12.952
+            ],
+            [
+              77.552,
+              12.898
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "BOMMANAHALLI",
+        "name": "Bommanahalli",
+        "population": 1680000,
+        "area_sqkm": 94.0,
+        "net_zero_score": 47.6,
+        "target_net_zero_year": 2049,
+        "data_source": "calibrated_baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.552,
+              12.825
+            ],
+            [
+              77.705,
+              12.825
+            ],
+            [
+              77.705,
+              12.898
+            ],
+            [
+              77.552,
+              12.898
+            ],
+            [
+              77.552,
+              12.825
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

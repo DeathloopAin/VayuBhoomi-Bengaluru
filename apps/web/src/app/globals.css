@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #050914;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* Ambient cyber-grid backdrop */
+.bg-city-grid {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.13), transparent 38%),
+    radial-gradient(circle at 55% 88%, rgba(139, 92, 246, 0.10), transparent 40%),
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(7, 12, 24, 0.84));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.7);
+}
+
+.glass-card-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.36);
+  box-shadow: 0 20px 50px -22px rgba(16, 185, 129, 0.25);
+}
+
+/* Range slider styling for What-If Simulator */
+input[type="range"].eco-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  outline: none;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  border: 2px solid #ecfdf5;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.65);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Flow dash animation for SVG arcs & Sankey */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 8 10;
+  animation: dashFlow 1.8s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.55);
+}
+
+/* MapLibre dark popup polish */
+.maplibregl-popup-content {
+  background: rgba(9, 14, 26, 0.94) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(9, 14, 26, 0.94) !important;
+}
