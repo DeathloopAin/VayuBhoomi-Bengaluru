@@ -128,3 +128,24 @@ async def test_auth_and_citizen_flow():
         me = await client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
         assert me.status_code == 200
         assert me.json()["role"] == "officer"
+
+
+@pytest.mark.asyncio
+async def test_reports_csv_and_geo_features():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        rep = await client.get("/api/v1/reports/executive")
+        assert rep.status_code == 200
+        body = rep.json()
+        assert len(body["priority_wards"]) == 10
+        assert len(body["policy_scenarios"]) == 2
+        assert body["fleet_optimization"]["trucks_covered"] > 0
+
+        csv_res = await client.get("/api/v1/reports/export/csv")
+        assert csv_res.status_code == 200
+        assert "ward_name" in csv_res.text
+        assert "Indiranagar" in csv_res.text
+
+        geo = await client.get("/api/v1/geo/features")
+        assert geo.status_code == 200
+        assert len(geo.json()["lakes"]) >= 5
+        assert len(geo.json()["corridors"]) >= 5

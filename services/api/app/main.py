@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import auth, city, community, intelligence
+from app.api.v1 import auth, city, community, intelligence, reports
 from app.core.config import get_settings
 from app.db.seed import seed_database
 from app.db.session import AsyncSessionLocal, init_db
@@ -49,6 +49,7 @@ app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
 app.include_router(city.router, prefix=settings.API_V1_PREFIX)
 app.include_router(intelligence.router, prefix=settings.API_V1_PREFIX)
 app.include_router(community.router, prefix=settings.API_V1_PREFIX)
+app.include_router(reports.router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/", tags=["Health"])

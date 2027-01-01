@@ -18,6 +18,7 @@ from app.models.entities import (
     WasteRecord,
     Zone,
 )
+from app.db.bengaluru_geo import BENGALURU_CORRIDORS, BENGALURU_LAKES
 from app.services.external_aqi import fetch_bengaluru_air_quality
 
 router = APIRouter(tags=["Bengaluru City Twin"])
@@ -462,3 +463,12 @@ async def get_zone_leaderboard(db: AsyncSession = Depends(get_db)):
             "primary_hotspot": z.primary_hotspot,
         })
     return out
+
+
+@router.get("/geo/features")
+async def get_geo_features():
+    """Bengaluru lakes and major arterial carbon/traffic corridors for map overlays."""
+    return {
+        "lakes": BENGALURU_LAKES,
+        "corridors": BENGALURU_CORRIDORS,
+    }

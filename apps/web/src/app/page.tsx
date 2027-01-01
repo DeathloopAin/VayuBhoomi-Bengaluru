@@ -18,6 +18,7 @@ import {
   AlertTriangle,
   ArrowUpRight,
   Cloud,
+  FileText,
   Flame,
   Leaf,
   Recycle,
@@ -29,38 +30,47 @@ import { apiFetch, scoreColor } from "@/lib/api";
 import type {
   CityOverview,
   Facility,
+  GeoFeatures,
   IncidentReport,
+  WardItem,
   WasteFlowEdge,
   ZoneSummary,
 } from "@/lib/types";
 import { useLiveTelemetry } from "@/hooks/useLiveTelemetry";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { BengaluruMap } from "@/components/BengaluruMap";
+import { HeroParticles } from "@/components/HeroParticles";
 
 export default function DashboardPage() {
   const { tick, connected } = useLiveTelemetry();
   const [overview, setOverview] = useState<CityOverview | null>(null);
   const [zones, setZones] = useState<ZoneSummary[]>([]);
+  const [wards, setWards] = useState<WardItem[]>([]);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [flows, setFlows] = useState<WasteFlowEdge[]>([]);
   const [incidents, setIncidents] = useState<IncidentReport[]>([]);
+  const [geoFeatures, setGeoFeatures] = useState<GeoFeatures | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const load = async () => {
       try {
-        const [ov, zn, fc, fl, inc] = await Promise.all([
+        const [ov, zn, wd, fc, fl, inc, gf] = await Promise.all([
           apiFetch<CityOverview>("/api/v1/overview"),
           apiFetch<ZoneSummary[]>("/api/v1/zones"),
+          apiFetch<WardItem[]>("/api/v1/wards"),
           apiFetch<Facility[]>("/api/v1/facilities"),
           apiFetch<WasteFlowEdge[]>("/api/v1/waste/flows"),
           apiFetch<IncidentReport[]>("/api/v1/incidents"),
+          apiFetch<GeoFeatures>("/api/v1/geo/features"),
         ]);
         setOverview(ov);
         setZones(zn);
+        setWards(wd);
         setFacilities(fc);
         setFlows(fl);
         setIncidents(inc);
+        setGeoFeatures(gf);
       } catch (e: any) {
         setError(e.message || "Unable to connect to VayuBhoomi backend API (http://localhost:8000).");
       }
@@ -159,12 +169,13 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner */}
+      {/* Hero Banner with Interactive Particle Constellation */}
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         className="glass-panel rounded-2xl p-6 sm:p-7 relative overflow-hidden"
       >
+        <HeroParticles />
         <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
         <div className="absolute right-36 -bottom-24 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none" />
 
@@ -189,18 +200,45 @@ export default function DashboardPage() {
               href="/map"
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-semibold text-sm flex items-center gap-2 hover:brightness-110 transition shadow-lg shadow-emerald-500/25"
             >
-              Open 3D City Map <ArrowUpRight className="w-4 h-4" />
+              Open 3D Towers <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/simulator"
               className="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white font-medium text-sm flex items-center gap-2 hover:border-emerald-500/50 transition"
             >
               <Leaf className="w-4 h-4 text-emerald-400" />
-              What-If Policy Lab
+              Policy Lab
+            </Link>
+            <Link
+              href="/report"
+              className="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/35 text-cyan-200 font-medium text-sm flex items-center gap-2 hover:border-cyan-400 transition"
+            >
+              <FileText className="w-4 h-4 text-cyan-400" />
+              PDF Report
             </Link>
           </div>
         </div>
       </motion.section>
+
+      {/* Live Telemetry Ticker Strip */}
+      <div className="glass-panel rounded-xl py-2 overflow-hidden border border-slate-800/80">
+        <div className="animate-marquee gap-10 text-xs font-mono text-slate-300 px-4">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 shrink-0">
+              <span className="flex items-center gap-2 text-emerald-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                RATE: {tick ? tick.city_co2e_rate_t_per_hr.toFixed(1) : "742.8"} tCO₂e/hr
+              </span>
+              <span className="text-rose-300">▲ HOTSPOT: Bellandur ORR (0.86 intensity)</span>
+              <span className="text-rose-400">▲ CH₄ PLUME: Mittaganahalli Landfill</span>
+              <span className="text-cyan-300">🚚 FLEET ACTIVE: {tick?.active_compactor_trucks ?? 412} compactor trucks</span>
+              <span className="text-emerald-400">★ LEADER: Jayanagar (79% segregated)</span>
+              <span className="text-violet-300">PM2.5: {(tick?.air_quality?.pm2_5 ?? overview.air_quality.pm2_5).toFixed(1)} µg/m³</span>
+              <span className="text-amber-300">⚡ DIVERSION: {k.landfill_diversion_pct}% avoided landfill</span>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* KPI Grid */}
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -240,9 +278,11 @@ export default function DashboardPage() {
         <div className="xl:col-span-2">
           <BengaluruMap
             zones={zones}
+            wards={wards}
             facilities={facilities}
             flows={flows}
             incidents={incidents}
+            geoFeatures={geoFeatures}
             tick={tick}
             compact
             height={420}

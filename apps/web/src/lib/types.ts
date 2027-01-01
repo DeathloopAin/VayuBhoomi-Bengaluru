@@ -226,3 +226,37 @@ export interface AnomalyItem {
   severity: string;
   direction: string;
 }
+
+export interface WardItem {
+  ward_number: number;
+  name: string;
+  zone_code: string;
+  zone_name: string;
+  population: number;
+  lat: number;
+  lng: number;
+  land_use: string;
+  segregation_pct: number;
+  ev_share_pct: number;
+  solar_coverage_pct: number;
+  green_cover_pct: number;
+  baseline_daily_waste_tpd: number;
+  baseline_daily_co2e_t: number;
+  risk_level: string;
+}
+
+export interface GeoFeatures {
+  lakes: {
+    name: string;
+    lat: number;
+    lng: number;
+    area_acres: number;
+    rx: number;
+    ry: number;
+  }[];
+  corridors: {
+    name: string;
+    intensity: string;
+    coords: [number, number][];
+  }[];
+}

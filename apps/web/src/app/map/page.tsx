@@ -5,7 +5,9 @@ import { MapPin, ShieldAlert, Sparkles } from "lucide-react";
 import { apiFetch, scoreColor } from "@/lib/api";
 import type {
   Facility,
+  GeoFeatures,
   IncidentReport,
+  WardItem,
   WasteFlowEdge,
   ZoneSummary,
 } from "@/lib/types";
@@ -47,23 +49,29 @@ interface ZoneDetailPayload {
 export default function MapPage() {
   const { tick } = useLiveTelemetry();
   const [zones, setZones] = useState<ZoneSummary[]>([]);
+  const [wards, setWards] = useState<WardItem[]>([]);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [flows, setFlows] = useState<WasteFlowEdge[]>([]);
   const [incidents, setIncidents] = useState<IncidentReport[]>([]);
+  const [geoFeatures, setGeoFeatures] = useState<GeoFeatures | null>(null);
   const [selectedCode, setSelectedCode] = useState<string>("MAHADEVAPURA");
   const [detail, setDetail] = useState<ZoneDetailPayload | null>(null);
 
   useEffect(() => {
     Promise.all([
       apiFetch<ZoneSummary[]>("/api/v1/zones"),
+      apiFetch<WardItem[]>("/api/v1/wards"),
       apiFetch<Facility[]>("/api/v1/facilities"),
       apiFetch<WasteFlowEdge[]>("/api/v1/waste/flows"),
       apiFetch<IncidentReport[]>("/api/v1/incidents"),
-    ]).then(([zn, fc, fl, inc]) => {
+      apiFetch<GeoFeatures>("/api/v1/geo/features"),
+    ]).then(([zn, wd, fc, fl, inc, gf]) => {
       setZones(zn);
+      setWards(wd);
       setFacilities(fc);
       setFlows(fl);
       setIncidents(inc);
+      setGeoFeatures(gf);
     });
   }, []);
 
@@ -104,9 +112,11 @@ export default function MapPage() {
         <div className="xl:col-span-2">
           <BengaluruMap
             zones={zones}
+            wards={wards}
             facilities={facilities}
             flows={flows}
             incidents={incidents}
+            geoFeatures={geoFeatures}
             tick={tick}
             selectedZoneCode={selectedCode}
             onSelectZone={setSelectedCode}

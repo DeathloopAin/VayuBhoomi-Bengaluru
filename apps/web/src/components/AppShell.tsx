@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
   BarChart3,
+  FileText,
   Globe2,
   Leaf,
   Menu,
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { href: "/waste", label: "Waste × Carbon", icon: Recycle },
   { href: "/forecast", label: "Forecast & Alerts", icon: BarChart3 },
   { href: "/routes", label: "Truck Optimizer", icon: Route },
+  { href: "/report", label: "Climate Report", icon: FileText, badge: "PDF" },
   { href: "/citizen", label: "Citizen & Officer", icon: Users },
 ];
 
